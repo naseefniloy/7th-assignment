@@ -1,20 +1,39 @@
 import React from 'react'
-
+import vector1 from "../Assets/Images/vector1.png"
+import vector2 from "../Assets/Images/vector2.png"
 export default function Banner({ inProgressCount, resolvedCount }) {
   return (
-    <div className="max-w-1200px px-6 py-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-      <div className="rounded-lg p-8 bg-gradient-to-r from-purple-500 to-indigo-500 text-white shadow">
-        <div className="text-center">
-          <div className="text-sm opacity-90">In-Progress</div>
-          <div className="text-6xl font-bold mt-6">{inProgressCount}</div>
+    <div className="w-11/12 md:w-10/12 mx-auto flex flex-col md:flex-row gap-6 px-6 py-12">
+        <div className="flex justify-between hover:cursor-pointer items-center bg-gradient-to-r from-[#632EE3] to-[#9F62F2] flex-1 rounded-xl">
+          <div>
+            <img src={vector1} alt="" />
+          </div>
+          <div className="text-center  text-white">
+            <p className="text-[16px] md:text-[18px] font-semibold">
+              In-Progress
+            </p>
+            <p className="text-[16px] md:text-[60px] font-bold">
+              {inProgressCount}
+            </p>
+          </div>
+          <div>
+            <img src={vector2} alt="" />
+          </div>
+        </div>
+        <div className="flex justify-between hover:cursor-pointer items-center bg-gradient-to-r from-[#54CF68] to-[#00827A] flex-1 rounded-xl">
+          <div>
+            <img src={vector1} alt="" />
+          </div>
+          <div className="text-center  text-white">
+            <p className="text-[16px] md:text-[18px] font-semibold">Resolved</p>
+            <p className="text-[16px] md:text-[60px] font-bold">
+              {resolvedCount}
+            </p>
+          </div>
+          <div>
+            <img src={vector2} alt="" />
+          </div>
         </div>
       </div>
-      <div className="rounded-lg p-8 bg-gradient-to-r from-green-400 to-emerald-500 text-white shadow">
-        <div className="text-center">
-          <div className="text-sm opacity-90">Resolved</div>
-          <div className="text-6xl font-bold mt-6">{resolvedCount}</div>
-        </div>
-      </div>
-    </div>
   )
 }
